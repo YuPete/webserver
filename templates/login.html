@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+</head>
+<body>
+  <h1>Login</h1>
+  
+  {% if error %}
+    <p style="color: red;">{{ error }}</p>
+  {% endif %}
+  
+  <form method="POST">
+    <label>User ID: <input type="text" name="user_id" required></label><br><br>
+    <label>Password: <input type="password" name="password" required></label><br><br>
+    <button type="submit">Login</button>
+  </form>
+  
+  <p>Don't have a password? <a href="/register">Set Password</a></p>
+  <a href="/">Back to Home</a>
+</body>
+</html>
+

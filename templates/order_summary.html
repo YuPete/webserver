@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Order Summary</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      text-align: center;
+    }
+    h1 {
+      color: #333;
+    }
+    .price {
+      font-size: 20pt;
+      color: #007700;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Order Confirmation</h1>
+  <p>Your order has been successfully placed!</p>
+  <div>
+    <strong>Order Number:</strong> {{ order_id }}
+  </div>
+  <div class="price">
+    <strong>Total Price:</strong> ${{ "%.2f"|format(total_price) }}
+  </div>
+  <br>
+  <a href="/">Return to Menu</a>
+</body>
+</html>

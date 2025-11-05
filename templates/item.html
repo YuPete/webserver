@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+  <head><title>{{ dish.name }}</title></head>
+  <body>
+    <a href="/menu">← Back to Menu</a>
+
+    <h1>{{ dish.name }}</h1>
+    <p>Category: {{ dish.category }}</p>
+    <p>Price: ${{ '%.2f'|format(dish.price or 0) }}</p>
+    {% if dish.isalcoholic %}<p><em>Contains alcohol</em></p>{% endif %}
+
+    {% if dish.dietary_tags %}
+      <h3>Dietary Tags</h3>
+      <ul>{% for t in dish.dietary_tags %}<li>{{ t }}</li>{% endfor %}</ul>
+    {% endif %}
+
+    {% if dish.allergens %}
+      <h3>Allergens</h3>
+      <ul>{% for a in dish.allergens %}<li>{{ a }}</li>{% endfor %}</ul>
+    {% endif %}
+  </body>
+</html>

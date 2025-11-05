@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      font-size: 15pt;
+      font-family: arial;
+      margin: 20px;
+    }
+    h1 {
+      margin-bottom: 10px;
+    }
+    .screening-list {
+      margin: 20px 0;
+    }
+    .screening-item {
+      padding: 15px;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      background-color: #f9f9f9;
+    }
+    .screening-item:hover {
+      background-color: #f0f0f0;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 20px;
+      color: #0066cc;
+      text-decoration: none;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+    }
+    .info-label {
+      font-weight: bold;
+      margin-right: 10px;
+    }
+    .reserve-seats-btn {
+      margin-top: 10px;
+      padding: 8px 16px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14pt;
+      text-decoration: none;
+      display: inline-block;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Screenings for {{ movie_name }}</h1>
+  
+  <div class="screening-list">
+    {% if screenings %}
+      {% for screening in screenings %}
+      <div class="screening-item">
+        <span class="info-label">Start Time:</span> {{ screening.starttime }}<br>
+        <span class="info-label">Auditorium:</span> {{ screening.auditorium_id }}<br>
+        <span class="info-label">Screening ID:</span> {{ screening.screening_id }}
+        <br>
+        <a href="/seats/{{ screening.screening_id }}" class="reserve-seats-btn">Reserve Seats</a>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p>No screenings available for this movie.</p>
+    {% endif %}
+  </div>
+  
+  <a href="/movie/{{ movie_id }}" class="back-link">← Back to Movie Details</a>
+  
+</body>
+</html>

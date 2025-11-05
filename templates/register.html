@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Set Password</title>
+</head>
+<body>
+  <h1>Set Password</h1>
+  <p>Enter your User ID to set a password. You must already be member.</p>
+  
+  {% if error %}
+    <p style="color: red;">{{ error }}</p>
+  {% endif %}
+  
+  <form method="POST">
+    <label>User ID: <input type="text" name="user_id" required></label><br><br>
+    <label>Password: <input type="password" name="password" required></label><br><br>
+    <button type="submit">Set Password</button>
+  </form>
+  
+  <p>Already have a password? <a href="/login">Login</a></p>
+  <a href="/">Back to Home</a>
+</body>
+</html>
+

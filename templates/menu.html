@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      font-size: 15pt;
+      font-family: arial;
+      margin: 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .menu-list {
+      margin: 20px 0;
+      width: 60%;
+    }
+
+    .dish-link {
+      display: block;
+      padding: 10px;
+      margin: 8px 0;
+      text-decoration: none;
+      color: #0066cc;
+      font-size: 18pt;
+    }
+
+    .dish-link:hover {
+      color: #004499;
+      text-decoration: underline;
+    }
+
+    .dish-info {
+      color: gray;
+      font-size: 13pt;
+    }
+
+    .order-button {
+      margin-top: 30px;
+      padding: 12px 24px;
+      font-size: 16pt;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .order-button:hover {
+      background-color: #218838;
+    }
+  </style>
+  </head>
+
+<body>
+  <h1>Menu Items</h1>
+
+  <div class="menu-list">
+    {% for dish in dishes %}
+      <a href="/item/{{ dish.dish_id }}" class="dish-link">
+        {{ dish.name }}
+        <div class="dish-info">
+          {{ dish.category }} — ${{ '%.2f'|format(dish.price or 0) }}
+          {% if dish.isalcoholic %}
+            <em>(Alcoholic)</em>
+          {% endif %}
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+
+  <a href="/order" class="order-button">Place Order</a>
+
+</body>
+</html>

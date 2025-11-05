@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      font-size: 15pt;
+      font-family: arial;
+      margin: 20px;
+    }
+    h1 {
+      margin-bottom: 10px;
+    }
+    .info {
+      margin: 10px 0;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 20px;
+      color: #0066cc;
+      text-decoration: none;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+    }
+    .reserve-btn:hover {
+      background-color: #0056b3;
+    }
+    .reserve-btn {
+      margin-top: 10px;
+      margin-bottom: 6px;
+      padding: 10px 20px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 14pt;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>{{ movie.name }}</h1>
+  
+  <div class="info"><strong>Genre:</strong> {{ movie.genre }}</div>
+  <div class="info"><strong>Rating:</strong> {{ movie.rating }}</div>
+  <div class="info"><strong>Duration:</strong> {{ movie.duration_minutes }} minutes</div>
+  <div class="info"><strong>Has Gore:</strong> {{ movie.hasgore }}</div>
+  <a href="/reserve/{{ movie.movie_id}}"><button class="reserve-btn">Reserve</button></a>
+  <br>
+  <a href="/" class="back-link">← Back to Movies</a>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Reserve Seats</title>
+  <style>
+    .seat {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      margin: 20px;
+      border: 1px solid #ccc;
+      text-align: center;
+      line-height: 40px;
+    }
+    .seat:has(input:checked) {
+      background-color: #007bff;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <h1>Available Seats</h1>
+  <p>Screening ID: {{ screening_id }}</p>
+  
+  <form method="POST" action="/seats/{{ screening_id }}">
+    {% if seats %}
+      {% for seat in seats %}
+        <label class="seat">
+          <input type="checkbox" name="seat_id" value="{{ seat.seat_id }}" style="display: none;">
+          {{ seat.label }}
+        </label>
+      {% endfor %}
+    {% else %}
+      <p>No seats data available</p>
+    {% endif %}
+    
+    <br>
+    <button type="submit">Confirm</button>
+  </form>
+  <br>
+  <a href="/">Back</a>
+</body>
+</html>
